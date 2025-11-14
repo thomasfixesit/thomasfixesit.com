@@ -3,86 +3,206 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Thomas Fixes IT — IT & AV Technician</title>
-  <link rel="stylesheet" href="styles.css" />
-  <meta name="description" content="Thomas Fixes IT — troubleshooting, repairs, network setup, AV installs, and repair logs." />
+  <title>Thomas Fixes IT — thomasfixesit.com</title>
+  <meta name="description" content="Thomas Fixes IT — AV & IT technician. Repair logs, projects, and contact." />
+
+  <!-- Tailwind Play CDN - quick way to use Tailwind without build tools.
+       Good for prototypes and small static sites. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Customize Tailwind theme variables (accent amber) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            // amber accent: change the hex if you want a different tone
+            accent: '#ffb020',
+            // darker workbench background
+            bench: '#0f1724',
+            card: '#0b1220'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'Arial']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Simple page-level styles for small extras (favicon, smooth scroll) -->
+  <style>
+    html { scroll-behavior: smooth; }
+    /* favicon color on iOS home screen, etc. */
+  </style>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container">
-      <h1>Thomas Fixes IT</h1>
-      <p class="tagline">IT & AV Technician — Troubleshooting, Repair, Networking, and Builds</p>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#repair-log">Repair Log</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
-  </header>
+<body class="bg-bench text-slate-100 font-sans leading-relaxed">
 
-  <main class="container">
-    <section id="about" class="card">
-      <h2>About Me</h2>
-      <p>Hi — I’m Thomas. I’m building my skills in AV and IT: CompTIA A+ studies, Extron AV cert, PC builds, and networking. I document repairs and share short video walk-throughs.</p>
-      <ul>
-        <li>CompTIA A+ (in progress)</li>
-        <li>Extron AV Certified</li>
-        <li>PC maintenance, networking, diagnostics, AV installs</li>
-      </ul>
-    </section>
+  <!--
+    SITE WRAPPER
+    - Max width container centered
+    - padding adjusts for mobile
+  -->
+  <div class="max-w-5xl mx-auto px-6 py-10">
 
-    <section id="projects" class="card">
-      <h2>Featured Projects</h2>
-
-      <article class="project">
-        <h3>PC Thermal Paste & Cooling Tune-up</h3>
-        <p>Replaced thermal paste, cleaned fans, and improved temps from 85°C to 65°C under load.</p>
-        <p><strong>Skills:</strong> hardware disassembly, thermal paste, monitoring</p>
-      </article>
-
-      <article class="project">
-        <h3>Small Office Network Setup</h3>
-        <p>Configured router, set up VLANs for guest Wi-Fi, documented IP plan and backups.</p>
-        <p><strong>Skills:</strong> routers, DHCP, NAT, VLANs</p>
-      </article>
-    </section>
-
-    <section id="repair-log" class="card">
-      <h2>Repair Log</h2>
-
-      <article class="log">
-        <h4>2025-11-01 — Laptop RAM Upgrade</h4>
-        <p>Problem: Slow, lots of swapping. Solution: Installed 16GB DDR4, verified BIOS settings, ran MemTest. Result: Boot and app speed improved dramatically.</p>
-      </article>
-
-      <article class="log">
-        <h4>2025-10-20 — Home Theater AV Calibration</h4>
-        <p>Problem: Audio imbalance. Solution: Recalibrated receiver, rewired speaker layout, replaced damaged speaker cable. Result: Clearer, balanced sound.</p>
-      </article>
-    </section>
-
-    <section id="video" class="card">
-      <h2>Short How-To Videos</h2>
-      <!-- Example YouTube embed (replace src with your video) -->
-      <div class="video-wrap">
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+    <!-- HEADER / NAV -->
+    <header class="flex items-center justify-between mb-8">
+      <div class="flex items-center gap-4">
+        <!-- Logo (text + small wrench icon using emoji) -->
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-md bg-card flex items-center justify-center text-amber-400 text-2xl">
+            🛠️
+          </div>
+          <div>
+            <h1 class="text-2xl font-semibold">Thomas Fixes IT</h1>
+            <p class="text-sm text-slate-300">AV · IT · Repair · Builds</p>
+          </div>
+        </div>
       </div>
-      <p>Tip: Keep videos 2–6 minutes—show the problem, your steps, and the result.</p>
+
+      <!-- Simple nav anchors (scroll to sections) -->
+      <nav class="text-sm space-x-4">
+        <a href="#about" class="text-slate-300 hover:text-accent">About</a>
+        <a href="#projects" class="text-slate-300 hover:text-accent">Projects</a>
+        <a href="#repair-log" class="text-slate-300 hover:text-accent">Repair Log</a>
+        <a href="#contact" class="text-slate-300 hover:text-accent">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO / INTRO -->
+    <section id="about" class="mb-8 bg-gradient-to-b from-card/70 to-card/50 rounded-lg p-6 shadow-lg">
+      <!-- Two-column layout on wider screens -->
+      <div class="md:flex md:items-center md:gap-8">
+        <!-- Left: short intro text -->
+        <div class="md:flex-1">
+          <h2 class="text-3xl font-bold mb-2">Hi — I’m Thomas. I fix things.</h2>
+          <p class="text-slate-300 mb-4">
+            Practical AV & IT technician — hands-on repair, networking, and installs. I combine workshop know-how with modern troubleshooting and documentation.
+          </p>
+
+          <ul class="grid grid-cols-2 gap-2 text-sm text-slate-300">
+            <li>🔧 Extron AV certified</li>
+            <li>💻 CompTIA A+ (in progress)</li>
+            <li>🔩 PC builds & maintenance</li>
+            <li>🌐 Home & small office networking</li>
+          </ul>
+
+          <!-- CTA buttons -->
+          <div class="mt-6 flex gap-3">
+            <!-- mailto uses your domain email once it's set -->
+            <a href="mailto:thomas@thomasfixesit.com" class="inline-block bg-accent text-bench font-semibold px-4 py-2 rounded hover:opacity-90">
+              Email Me
+            </a>
+            <a href="#projects" class="inline-block border border-slate-600 px-4 py-2 rounded text-slate-200 hover:border-accent hover:text-accent">
+              See Projects
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: placeholder image / workspace photo -->
+        <div class="md:w-80 mt-6 md:mt-0">
+          <!-- Replace the src with your actual photo: assets/workbench.jpg -->
+          <img src="https://images.unsplash.com/photo-1581091870628-3d8f0a8f9d1f?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder"
+               alt="Workbench and tools" class="rounded border border-slate-700 shadow-md w-full"/>
+          <p class="text-xs text-slate-400 mt-2">My workshop — photo placeholder (replace with your image)</p>
+        </div>
+      </div>
     </section>
 
-    <section id="contact" class="card">
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:thomas@thomasfixesit.com">thomas@thomasfixesit.com</a></p>
-      <p>Or use the contact form (coming soon).</p>
-      <p><a href="resume.pdf" target="_blank">Download Resume (PDF)</a></p>
-    </section>
-  </main>
+    <!-- PROJECTS GRID -->
+    <section id="projects" class="mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-semibold">Selected Projects</h3>
+        <a href="#" class="text-sm text-slate-300 hover:text-accent">See all</a>
+      </div>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>© Thomas Fixes IT — thomasfixesit.com</p>
-    </div>
-  </footer>
+      <div class="grid md:grid-cols-3 gap-4">
+        <!-- Project card: copy this block for each project -->
+        <article class="bg-card p-4 rounded-lg border border-slate-800">
+          <h4 class="font-semibold text-lg mb-1">PC Thermal Paste Tune-up</h4>
+          <p class="text-sm text-slate-300 mb-2">Replaced thermal paste, cleaned fans, and reduced temps from 85°C to 65°C under load.</p>
+          <p class="text-xs text-slate-400 mb-3"><strong>Skills:</strong> hardware, thermal, testing</p>
+          <div class="flex gap-2">
+            <a class="text-xs px-3 py-1 bg-slate-700 rounded hover:bg-slate-600" href="#">Read</a>
+            <a class="text-xs px-3 py-1 border border-slate-700 rounded hover:border-accent" href="#">Case files</a>
+          </div>
+        </article>
+
+        <article class="bg-card p-4 rounded-lg border border-slate-800">
+          <h4 class="font-semibold text-lg mb-1">Small Office Network Setup</h4>
+          <p class="text-sm text-slate-300 mb-2">Router config, VLAN setup for guest Wi-Fi, documented IP plan.</p>
+          <p class="text-xs text-slate-400 mb-3"><strong>Skills:</strong> routing, DHCP, VLAN</p>
+          <div class="flex gap-2">
+            <a class="text-xs px-3 py-1 bg-slate-700 rounded hover:bg-slate-600" href="#">Read</a>
+            <a class="text-xs px-3 py-1 border border-slate-700 rounded hover:border-accent" href="#">Diagrams</a>
+          </div>
+        </article>
+
+        <article class="bg-card p-4 rounded-lg border border-slate-800">
+          <h4 class="font-semibold text-lg mb-1">Home Theater AV Calibration</h4>
+          <p class="text-sm text-slate-300 mb-2">Rewired speaker layout, calibrated receiver, replaced cabling.</p>
+          <p class="text-xs text-slate-400 mb-3"><strong>Skills:</strong> AV, calibration, cabling</p>
+          <div class="flex gap-2">
+            <a class="text-xs px-3 py-1 bg-slate-700 rounded hover:bg-slate-600" href="#">Read</a>
+            <a class="text-xs px-3 py-1 border border-slate-700 rounded hover:border-accent" href="#">Photos</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- REPAIR LOG (blog-like entries) -->
+    <section id="repair-log" class="mb-8">
+      <h3 class="text-xl font-semibold mb-3">Repair Log</h3>
+      <div class="space-y-3">
+        <div class="bg-card p-4 rounded border border-slate-800">
+          <div class="flex justify-between items-start">
+            <div>
+              <h4 class="font-semibold">2025-11-01 — Laptop RAM Upgrade</h4>
+              <p class="text-sm text-slate-300">Installed 16GB DDR4, verified BIOS, ran memtest. Noticeable speed improvements.</p>
+            </div>
+            <div class="text-xs text-slate-400">30 min</div>
+          </div>
+        </div>
+
+        <div class="bg-card p-4 rounded border border-slate-800">
+          <div class="flex justify-between items-start">
+            <div>
+              <h4 class="font-semibold">2025-10-20 — AV Speaker Cable Replace</h4>
+              <p class="text-sm text-slate-300">Replaced frayed speaker cable and re-terminated connectors.</p>
+            </div>
+            <div class="text-xs text-slate-400">45 min</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="mb-8">
+      <div class="bg-card p-6 rounded-lg border border-slate-800">
+        <h3 class="text-xl font-semibold mb-2">Contact</h3>
+        <p class="text-slate-300 mb-3">Email: <a href="mailto:thomas@thomasfixesit.com" class="text-accent">thomas@thomasfixesit.com</a></p>
+
+        <!-- Social / Links bar -->
+        <div class="flex gap-3">
+          <a href="https://github.com/thomasfixesit" class="text-slate-300 hover:text-accent text-sm">GitHub</a>
+                   <a href="resume.pdf" class="text-slate-300 hover:text-accent text-sm">Resume (PDF)</a>
+        </div>
+
+        <p class="text-xs text-slate-400 mt-3">Prefer short, practical help? Put a short note here describing how you accept job inquiries or small gigs.</p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-slate-400 text-sm mt-12">
+      <p>© <span id="year"></span> Thomas Fixes IT — thomasfixesit.com</p>
+    </footer>
+  </div>
+
+  <!-- Small scripts: set footer year and minor interactions -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Example: change accent color easily by updating documentElement style if needed:
+    // document.documentElement.style.setProperty('--accent', '#ffb020');
+  </script>
 </body>
 </html>
